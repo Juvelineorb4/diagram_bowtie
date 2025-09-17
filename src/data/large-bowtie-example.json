@@ -1,0 +1,225 @@
+{
+  "hazard": "Advanced Persistent Threat (APT)",
+  "element": "Enterprise Network Infrastructure",
+  "threat_actions": [
+    {
+      "name": "Phishing Attack",
+      "actors": "External Hackers",
+      "IEF": "High",
+      "controls": [
+        {
+          "name": "Email Filtering",
+          "status": "Active"
+        },
+        {
+          "name": "User Training",
+          "status": "Active"
+        },
+        {
+          "name": "Multi-Factor Authentication",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "SQL Injection",
+      "actors": "External Attackers",
+      "IEF": "High",
+      "controls": [
+        {
+          "name": "Input Validation",
+          "status": "Active"
+        },
+        {
+          "name": "WAF Protection",
+          "status": "Active"
+        },
+        {
+          "name": "Database Security",
+          "status": "Partial"
+        },
+        {
+          "name": "Code Review",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "Insider Threat",
+      "actors": "Malicious Employee",
+      "IEF": "Medium",
+      "controls": [
+        {
+          "name": "Access Control",
+          "status": "Active"
+        },
+        {
+          "name": "Activity Monitoring",
+          "status": "Active"
+        },
+        {
+          "name": "Background Checks",
+          "status": "Active"
+        },
+        {
+          "name": "Privilege Management",
+          "status": "Active"
+        },
+        {
+          "name": "Data Loss Prevention",
+          "status": "Partial"
+        }
+      ]
+    },
+    {
+      "name": "Malware Infection",
+      "actors": "Automated Systems",
+      "IEF": "High",
+      "controls": [
+        {
+          "name": "Antivirus Software",
+          "status": "Active"
+        },
+        {
+          "name": "Network Segmentation",
+          "status": "Active"
+        },
+        {
+          "name": "Endpoint Protection",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "Social Engineering",
+      "actors": "Human Attackers",
+      "IEF": "Medium",
+      "controls": [
+        {
+          "name": "Security Awareness",
+          "status": "Active"
+        },
+        {
+          "name": "Verification Procedures",
+          "status": "Partial"
+        }
+      ]
+    },
+    {
+      "name": "DDoS Attack",
+      "actors": "Botnet Operators",
+      "IEF": "Medium",
+      "controls": [
+        {
+          "name": "Traffic Filtering",
+          "status": "Active"
+        },
+        {
+          "name": "Load Balancing",
+          "status": "Active"
+        },
+        {
+          "name": "CDN Protection",
+          "status": "Active"
+        },
+        {
+          "name": "Rate Limiting",
+          "status": "Active"
+        }
+      ]
+    }
+  ],
+  "consequences": [
+    {
+      "name": "Data Breach",
+      "severity": "Critical",
+      "failure_mode": "Complete data exposure",
+      "safeguards": [
+        {
+          "name": "Data Encryption",
+          "status": "Active"
+        },
+        {
+          "name": "Backup Systems",
+          "status": "Active"
+        },
+        {
+          "name": "Incident Response",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "Service Disruption",
+      "severity": "High",
+      "failure_mode": "System downtime",
+      "safeguards": [
+        {
+          "name": "Redundant Systems",
+          "status": "Active"
+        },
+        {
+          "name": "Disaster Recovery",
+          "status": "Active"
+        },
+        {
+          "name": "Business Continuity",
+          "status": "Partial"
+        },
+        {
+          "name": "Emergency Procedures",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "Regulatory Penalties",
+      "severity": "High",
+      "failure_mode": "Compliance violation",
+      "safeguards": [
+        {
+          "name": "Compliance Monitoring",
+          "status": "Active"
+        },
+        {
+          "name": "Legal Support",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "Financial Loss",
+      "severity": "Critical",
+      "failure_mode": "Revenue impact",
+      "safeguards": [
+        {
+          "name": "Cyber Insurance",
+          "status": "Active"
+        },
+        {
+          "name": "Financial Controls",
+          "status": "Active"
+        },
+        {
+          "name": "Risk Assessment",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "Reputation Damage",
+      "severity": "Medium",
+      "failure_mode": "Public trust loss",
+      "safeguards": [
+        {
+          "name": "PR Management",
+          "status": "Partial"
+        },
+        {
+          "name": "Communication Plan",
+          "status": "Active"
+        }
+      ]
+    }
+  ]
+}

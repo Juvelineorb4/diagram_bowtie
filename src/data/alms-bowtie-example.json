@@ -1,0 +1,400 @@
+{
+  "hazard": "ALMS-Unathorized access",
+  "element": "ALMS Function",
+  "threat_actions": [
+    {
+      "name": "TA0022 Threat actor installs keylogger malware to capture login credentials using malware or a software install",
+      "actors": "TA1-TA2-TA3-TA4-TA5-TA6-TA7-TA8",
+      "IEF": "EXPECTED",
+      "controls": [
+        {
+          "name": "Lock cabinets and equipment enclosures from being freely accessed.",
+          "status": "0"
+        },
+        {
+          "name": "Install two factor authentication (2FA)",
+          "status": "0"
+        },
+        {
+          "name": "Restrict access through network segmentation",
+          "status": "0"
+        },
+        {
+          "name": "Application White Listing",
+          "status": "0"
+        },
+        {
+          "name": "Install security vendor approved patches ",
+          "status": "0"
+        },
+        {
+          "name": "Install and maintain antivirus engine",
+          "status": "0"
+        },
+        {
+          "name": "Don`t expose network cabling of the process control system in open access areas",
+          "status": "0"
+        }
+      ]
+    },
+    {
+      "name": "TA0017  Threat actor installs a USB based keylogger to capture login credentials",
+      "actors": "TA1-TA2-TA3-TA4-TA5-TA7-TA8",
+      "IEF": "EXPECTED",
+      "controls": [
+        {
+          "name": "Control use of USB media devices, physically blocking / disabling the USB port",
+          "status": "0"
+        },
+        {
+          "name": "Control USB port usage with a device control solution enforcing AV scan prior to mounting the USB device",
+          "status": "0"
+        },
+        {
+          "name": "Lock cabinets and equipment enclosures from being freely accessed.",
+          "status": "0"
+        },
+        {
+          "name": "Install two factor authentication (2FA)",
+          "status": "0"
+        },
+        {
+          "name": "Event monitoring (SIEM) / auditing",
+          "status": "0"
+        },
+        {
+          "name": "Application White Listing",
+          "status": "0"
+        },
+        {
+          "name": "Install and maintain antivirus engine",
+          "status": "0"
+        }
+      ]
+    },
+    {
+      "name": "TA0004 Threat actor compromises access credentials through shoulder surfing",
+      "actors": "TA3-TA4",
+      "IEF": "CURRENT",
+      "controls": [
+        {
+          "name": "Block Remote Desktop Services for Local User Accounts that have admin rights. BUT if a Domain User is an admin on the computer then allow them to RDP only to their computer/s ONLY",
+          "status": "0"
+        },
+        {
+          "name": "Use a privacy screen protector",
+          "status": "0"
+        },
+        {
+          "name": "Install two factor authentication (2FA)",
+          "status": "0"
+        },
+        {
+          "name": "Use strong passwords with a minimum length larger than 8 characters and a mix of different character types",
+          "status": "0"
+        },
+        {
+          "name": "Create security awareness",
+          "status": "0"
+        }
+      ]
+    },
+    {
+      "name": "TA0013 Threat actor makes use of unattended open session",
+      "actors": "TA3-TA4",
+      "IEF": "COMMON",
+      "controls": [
+        {
+          "name": "Restrict physical access to equipment room",
+          "status": "0"
+        },
+        {
+          "name": "Force session closure after timeout of inactivity requiring screen saver plus login to reopen session",
+          "status": "0"
+        }
+      ]
+    },
+    {
+      "name": "TA0027 Threat actor reboots function from a malicious operating system image gaining access to function and / or data",
+      "actors": "TA3-TA4",
+      "IEF": "EXPECTED",
+      "controls": [
+        {
+          "name": "Configure strong BIOS password and limit boot devices",
+          "status": "0"
+        },
+        {
+          "name": "Lock cabinets and equipment enclosures from being freely accessed.",
+          "status": "0"
+        },
+        {
+          "name": "Restrict physical access to equipment room",
+          "status": "0"
+        },
+        {
+          "name": "Event monitoring (SIEM) / auditing",
+          "status": "0"
+        }
+      ]
+    },
+    {
+      "name": "TA0010 Threat actor uses brute force attack for breaking login / password access credentials",
+      "actors": "TA3-TA4-TA5-TA6-TA7-TA8",
+      "IEF": "EXPECTED",
+      "controls": [
+        {
+          "name": "Add password retry limit with delay or block after repeated login failure",
+          "status": "0"
+        },
+        {
+          "name": "Install two factor authentication (2FA)",
+          "status": "0"
+        },
+        {
+          "name": "Use strong passwords with a minimum length larger than 8 characters and a mix of different character types",
+          "status": "0"
+        },
+        {
+          "name": "Event monitoring (SIEM) / auditing",
+          "status": "0"
+        },
+        {
+          "name": "Network monitoring for traffic anomalies",
+          "status": "0"
+        },
+        {
+          "name": "Restrict over the network (remote) access to dedicated IP addresses",
+          "status": "0"
+        },
+        {
+          "name": "Audit the failed login events, monitoring their repeated occurence as indication of brute force attack",
+          "status": "0"
+        },
+        {
+          "name": "Implement periodic password refresh",
+          "status": "0"
+        },
+        {
+          "name": "Configure appropiate protocol protection level (e.g. encryption)",
+          "status": "0"
+        },
+        {
+          "name": "Prevent using default login names that are well known",
+          "status": "0"
+        }
+      ]
+    },
+    {
+      "name": "TA0065 Privilege escalation / elevation using malicious code",
+      "actors": "TA3-TA4-TA5-TA6-TA7-TA8",
+      "IEF": "EXPECTED",
+      "controls": [
+        {
+          "name": "Block Remote Desktop Services for Local User Accounts that have admin rights. BUT if a Domain User is an admin on the computer then allow them to RDP only to their computer/s ONLY",
+          "status": "0"
+        },
+        {
+          "name": "Prevent lateral movement between devices using a password manager application allowing acting as proxy by hiding of passwords for user.",
+          "status": "0"
+        },
+        {
+          "name": "Event monitoring (SIEM) / auditing",
+          "status": "0"
+        },
+        {
+          "name": "Enforce principle of least privilege",
+          "status": "0"
+        },
+        {
+          "name": "Application White Listing",
+          "status": "0"
+        },
+        {
+          "name": "Implement an account management process to monitor for stale accounts and revoke authorizations",
+          "status": "0"
+        },
+        {
+          "name": "Audit domain account permission levels",
+          "status": "0"
+        },
+        {
+          "name": "Install and maintain antivirus engine",
+          "status": "0"
+        },
+        {
+          "name": "Ensure that permissions disallow services that run at a higher permissions level from being created or interacted with by a user with a lower permission level.",
+          "status": "0"
+        }
+      ]
+    },
+    {
+      "name": "TA0016 Threat actor exploits a software or service vulnerability to gain unauthorized access",
+      "actors": "TA3-TA4-TA6-TA7-TA8",
+      "IEF": "EXPECTED",
+      "controls": [
+        {
+          "name": "Control USB port usage with a device control solution enforcing AV scan prior to mounting the USB device",
+          "status": "0"
+        },
+        {
+          "name": "Harden network connected hosts, reducing open and accessible services to those required by the function",
+          "status": "0"
+        },
+        {
+          "name": "Restrict access through network segmentation",
+          "status": "0"
+        },
+        {
+          "name": "Application White Listing",
+          "status": "0"
+        },
+        {
+          "name": "Install security vendor approved patches ",
+          "status": "0"
+        },
+        {
+          "name": "Network monitoring for traffic anomalies",
+          "status": "0"
+        },
+        {
+          "name": "Restrict over the network (remote) access to dedicated IP addresses",
+          "status": "0"
+        },
+        {
+          "name": "Install and maintain antivirus engine",
+          "status": "0"
+        },
+        {
+          "name": "Minimize access to server by application segmentation",
+          "status": "0"
+        },
+        {
+          "name": "Implement network access control, using stateful packet filtering, packet inspection, and user identification and IPS function",
+          "status": "0"
+        },
+        {
+          "name": "Don`t expose network cabling of the process control system in open access areas",
+          "status": "0"
+        }
+      ]
+    },
+    {
+      "name": "TA0005 Threat actor compromizes access credentials through network sniffing on process automation network",
+      "actors": "TA5-TA6-TA7-TA8",
+      "IEF": "EXPECTED",
+      "controls": [
+        {
+          "name": "Lock cabinets and equipment enclosures from being freely accessed.",
+          "status": "0"
+        },
+        {
+          "name": "Install two factor authentication (2FA)",
+          "status": "0"
+        },
+        {
+          "name": "Enforce the use of end to end protected protocols for remote access communication using encryption",
+          "status": "0"
+        },
+        {
+          "name": "Use of encrypted channel for transfer of confidential data",
+          "status": "0"
+        },
+        {
+          "name": "Restrict access through network segmentation",
+          "status": "0"
+        },
+        {
+          "name": "Lock all network equipment ports in the configuration that are not used",
+          "status": "0"
+        },
+        {
+          "name": "Restrict over the network (remote) access to dedicated IP addresses",
+          "status": "0"
+        },
+        {
+          "name": "Don`t expose network cabling of the process control system in open access areas",
+          "status": "0"
+        }
+      ]
+    }
+  ],
+  "consequences": [
+    {
+      "name": "2026-001 ALMS function is no longer accessible",
+      "severity": "MEDIUM",
+      "failure_mode": "Loss of analytic capabilities",
+      "safeguards": [
+        {
+          "name": "---- NO SAFEGUARD ----",
+          "status": "0.0"
+        }
+      ]
+    },
+    {
+      "name": "2026-002 ALMS alarm and event data is destructed or not accessible",
+      "severity": "MEDIUM",
+      "failure_mode": "Loss of analytic capabilities",
+      "safeguards": [
+        {
+          "name": "---- NO SAFEGUARD ----",
+          "status": "0.0"
+        }
+      ]
+    },
+    {
+      "name": "2026-003 ALMS alarm and event data does not represent actual status / state",
+      "severity": "MEDIUM",
+      "failure_mode": "Loss of analytic capabilities",
+      "safeguards": [
+        {
+          "name": "---- NO SAFEGUARD ----",
+          "status": "0.0"
+        }
+      ]
+    },
+    {
+      "name": "2026-004 BPCS stale alarms are no longer tracked",
+      "severity": "MEDIUM",
+      "failure_mode": "Loss of analytic capabilities",
+      "safeguards": [
+        {
+          "name": "---- NO SAFEGUARD ----",
+          "status": "0.0"
+        }
+      ]
+    },
+    {
+      "name": "2026-005 Alarm documentation is no longer accessible for operator",
+      "severity": "MEDIUM",
+      "failure_mode": "Loss of analytic capabilities",
+      "safeguards": [
+        {
+          "name": "---- NO SAFEGUARD ----",
+          "status": "0.0"
+        }
+      ]
+    },
+    {
+      "name": "2026-006 Stored alarm data is extracted from function",
+      "severity": "HIGH",
+      "failure_mode": "Loss of production data confidentiality",
+      "safeguards": [
+        {
+          "name": "---- NO SAFEGUARD ----",
+          "status": "0.0"
+        }
+      ]
+    },
+    {
+      "name": "2026-007 Alarm limits in BPCS are modified",
+      "severity": "MEDIUM HIGH",
+      "failure_mode": "Loss of alarm or alerting functions",
+      "safeguards": [
+        {
+          "name": "---- NO SAFEGUARD ----",
+          "status": "0.0"
+        }
+      ]
+    }
+  ]
+}

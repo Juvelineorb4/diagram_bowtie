@@ -53,10 +53,12 @@ export const Toolbar = () => {
             <JSONCrackLogo fontSize="0.8rem" hideLogo />
           </Flex>
         </StyledToolElement>
-        <FileMenu />
-        <ViewMenu />
-        <ToolsMenu />
-        <Button
+        {/* Menu de arriba */}
+        {/* <FileMenu />
+        <ViewMenu /> */}
+        {/* <ToolsMenu /> */}
+        {/* Boton de obtener pro */}
+        {/* <Button
           component={Link}
           href="https://todiagram.com/editor?utm_source=jsoncrack&utm_medium=toolbar"
           target="_blank"
@@ -70,7 +72,7 @@ export const Toolbar = () => {
           leftSection={<FaCrown />}
         >
           Try Pro | Work with larger files
-        </Button>
+        </Button> */}
       </Group>
       <Group gap="xs" justify="right" w="100%" style={{ flexWrap: "nowrap" }}>
         <Button

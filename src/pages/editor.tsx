@@ -96,7 +96,8 @@ const EditorPage = () => {
       />
       <ThemeProvider theme={darkmodeEnabled ? darkTheme : lightTheme}>
         <QueryClientProvider client={queryClient}>
-          <ExternalMode />
+          {/* Modal de como se utiliza la interfaz */}
+          {/* <ExternalMode /> */}
           <ModalController />
           <StyledEditorWrapper>
             <StyledPageWrapper>

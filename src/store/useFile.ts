@@ -7,8 +7,10 @@ import { FileFormat } from "../enums/file.enum";
 import useGraph from "../features/editor/views/GraphView/stores/useGraph";
 import { isIframe } from "../lib/utils/helpers";
 import { contentToJson, jsonToContent } from "../lib/utils/jsonAdapter";
+import { validateJsonString } from "../lib/utils/jsonValidator";
 import useConfig from "./useConfig";
 import useJson from "./useJson";
+import { useModal } from "./useModal";
 
 const defaultJson = JSON.stringify(exampleJson, null, 2);
 
@@ -55,6 +57,7 @@ const initialStates = {
   error: null as any,
   hasChanges: false,
   jsonSchema: null as object | null,
+  validationErrors: [] as string[],
 };
 
 export type FileStates = typeof initialStates;
@@ -110,6 +113,27 @@ const useFile = create<FileStates & JsonActions>()((set, get) => ({
 
       const isFetchURL = window.location.href.includes("?");
       const json = await contentToJson(get().contents, get().format);
+
+      // Validar estructura JSON solo si el formato es JSON
+      if (get().format === FileFormat.JSON) {
+        const jsonString = JSON.stringify(json, null, 2);
+        const validation = validateJsonString(jsonString);
+
+        if (!validation.isValid) {
+          // Mostrar modal de error
+          useModal.getState().setVisible("FormatErrorModal", true);
+
+          // Almacenar errores para el modal (necesitamos extender el store)
+          set({
+            error: `Formato JSON no válido: ${validation.errors.join(', ')}`,
+            validationErrors: validation.errors
+          });
+
+          useJson.setState({ loading: false });
+          useGraph.setState({ loading: false });
+          return;
+        }
+      }
 
       if (!useConfig.getState().liveTransformEnabled && skipUpdate) return;
 

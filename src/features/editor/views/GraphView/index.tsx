@@ -72,8 +72,7 @@ const StyledEditorWrapper = styled.div<{ $widget: boolean; $showRulers: boolean 
 `;
 
 const layoutOptions = {
-  "elk.layered.compaction.postCompaction.strategy": "EDGE_LENGTH",
-  "elk.layered.nodePlacement.strategy": "NETWORK_SIMPLEX",
+  "elk.layered.compaction.postCompaction.strategy": "NONE"
 };
 
 interface GraphProps {
@@ -123,16 +122,17 @@ const GraphCanvas = ({ isWidget }: GraphProps) => {
       maxWidth={paneWidth}
       height={paneHeight}
       width={paneWidth}
-      direction={direction}
+      // direction={direction}   ⟵ quitar en modo fixed
       layoutOptions={layoutOptions}
-      key={[direction, colorScheme].join("-")}
+      disabled
       pannable={false}
       zoomable={false}
       animated={false}
-      readonly={true}
+      readonly
       dragEdge={null}
       dragNode={null}
-      fit={true}
+      fit
+      direction={direction}
     />
   );
 };

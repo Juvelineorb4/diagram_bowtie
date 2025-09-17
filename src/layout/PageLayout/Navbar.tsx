@@ -10,7 +10,7 @@ const StyledNavbarWrapper = styled.div`
   transition: background 0.2s ease-in-out;
 `;
 
-const StyledMenuItem = styled(Menu.Item)<MenuItemProps & any>`
+const StyledMenuItem = styled(Menu.Item) <MenuItemProps & any>`
   color: black;
 
   &[data-hovered] {
@@ -67,7 +67,7 @@ export const Navbar = () => {
           <JSONCrackLogo fontSize="1.2rem" />
         </Left>
         <Center>
-          <Button
+          {/* <Button
             component="a"
             href="https://marketplace.visualstudio.com/items?itemName=AykutSarac.jsoncrack-vscode"
             target="_blank"
@@ -101,7 +101,7 @@ export const Navbar = () => {
             rel="noopener"
           >
             Open Source
-          </Button>
+          </Button> */}
           <Menu withArrow shadow="sm">
             <Menu.Target>
               <Button
@@ -116,7 +116,7 @@ export const Navbar = () => {
               </Button>
             </Menu.Target>
             <Menu.Dropdown maw={300} bg="white">
-              <StyledMenuItem component={Link} prefetch={false} href="/converter/json-to-yaml">
+              {/* <StyledMenuItem component={Link} prefetch={false} href="/converter/json-to-yaml">
                 <Stack gap="2">
                   <Text c="black" size="sm" fw={600}>
                     Converter
@@ -125,8 +125,8 @@ export const Navbar = () => {
                     Convert JSON to YAML, CSV to JSON, YAML to XML, and more.
                   </Text>
                 </Stack>
-              </StyledMenuItem>
-              <StyledMenuItem component={Link} prefetch={false} href="/type/json-to-rust">
+              </StyledMenuItem> */}
+              {/* <StyledMenuItem component={Link} prefetch={false} href="/type/json-to-rust">
                 <Stack gap="2">
                   <Text c="black" size="sm" fw={600}>
                     Generate Types
@@ -135,24 +135,24 @@ export const Navbar = () => {
                     Generate TypeScript types, Golang structs, Rust, and more.
                   </Text>
                 </Stack>
-              </StyledMenuItem>
-              <StyledMenuItem component={Link} prefetch={false} href="/tools/json-schema">
+              </StyledMenuItem> */}
+              <StyledMenuItem component={Link} prefetch={false} href="/editor">
                 <Stack gap="2">
                   <Text c="black" size="sm" fw={600}>
-                    JSON Schema
+                    Editor Bowtie
                   </Text>
                   <Text size="xs" c="gray.6" lineClamp={2}>
-                    Generate JSON schema from JSON data.
+                    Generate Bowtie.
                   </Text>
                   <Text size="xs" c="gray.6" lineClamp={2}>
-                    Generate JSON data from JSON schema.
+                    Generate Bowtie.
                   </Text>
                 </Stack>
               </StyledMenuItem>
             </Menu.Dropdown>
           </Menu>
         </Center>
-        <Right>
+        {/* <Right>
           <Button
             component="a"
             href="https://todiagram.com?utm_source=jsoncrack&utm_medium=navbar"
@@ -174,7 +174,7 @@ export const Navbar = () => {
           >
             Editor
           </Button>
-        </Right>
+        </Right> */}
       </StyledNavbar>
     </StyledNavbarWrapper>
   );

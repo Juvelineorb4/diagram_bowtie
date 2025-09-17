@@ -1,0 +1,68 @@
+{
+  "hazard": "Data Breach",
+  "element": "Customer Database",
+  "threat_actions": [
+    {
+      "name": "SQL Injection Attack",
+      "actors": "External Hackers",
+      "IEF": "High",
+      "controls": [
+        {
+          "name": "Input Validation",
+          "status": "Active"
+        },
+        {
+          "name": "WAF Protection",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "Insider Threat",
+      "actors": "Malicious Employee",
+      "IEF": "Medium",
+      "controls": [
+        {
+          "name": "Access Control",
+          "status": "Active"
+        },
+        {
+          "name": "Activity Monitoring",
+          "status": "Partial"
+        }
+      ]
+    }
+  ],
+  "consequences": [
+    {
+      "name": "Customer Data Exposure",
+      "severity": "Critical",
+      "failure_mode": "Complete database dump",
+      "safeguards": [
+        {
+          "name": "Data Encryption",
+          "status": "Active"
+        },
+        {
+          "name": "Backup Isolation",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "Regulatory Penalties",
+      "severity": "High", 
+      "failure_mode": "GDPR violation",
+      "safeguards": [
+        {
+          "name": "Incident Response Plan",
+          "status": "Active"
+        },
+        {
+          "name": "Legal Compliance Team",
+          "status": "Active"
+        }
+      ]
+    }
+  ]
+}

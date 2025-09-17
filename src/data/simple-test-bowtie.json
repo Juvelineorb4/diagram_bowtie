@@ -1,0 +1,79 @@
+{
+  "hazard": "Test Hazard",
+  "element": "Test Element",
+  "threat_actions": [
+    {
+      "name": "Threat 1",
+      "actors": "Actor 1",
+      "IEF": "High",
+      "controls": [
+        {
+          "name": "Control 1A",
+          "status": "Active"
+        },
+        {
+          "name": "Control 1B",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "Threat 2",
+      "actors": "Actor 2", 
+      "IEF": "Medium",
+      "controls": [
+        {
+          "name": "Control 2A",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "Threat 3",
+      "actors": "Actor 3",
+      "IEF": "Low",
+      "controls": [
+        {
+          "name": "Control 3A",
+          "status": "Active"
+        },
+        {
+          "name": "Control 3B", 
+          "status": "Partial"
+        },
+        {
+          "name": "Control 3C",
+          "status": "Active"
+        }
+      ]
+    }
+  ],
+  "consequences": [
+    {
+      "name": "Consequence 1",
+      "severity": "High",
+      "failure_mode": "System failure",
+      "safeguards": [
+        {
+          "name": "Safeguard 1A",
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "name": "Consequence 2",
+      "severity": "Medium",
+      "failure_mode": "Data loss",
+      "safeguards": [
+        {
+          "name": "Safeguard 2A",
+          "status": "Active"
+        },
+        {
+          "name": "Safeguard 2B",
+          "status": "Partial"
+        }
+      ]
+    }
+  ]
+}

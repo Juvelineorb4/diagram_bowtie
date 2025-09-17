@@ -33,28 +33,13 @@ const getDownloadFormat = (format: Extensions) => {
 };
 
 const swatches = [
-  "#B80000",
-  "#DB3E00",
-  "#FCCB00",
-  "#008B02",
-  "#006B76",
-  "#1273DE",
-  "#004DCF",
-  "#5300EB",
-  "#EB9694",
-  "#FAD0C3",
-  "#FEF3BD",
-  "#C1E1C5",
-  "#BEDADC",
-  "#C4DEF6",
-  "#BED3F3",
-  "#D4C4FB",
+  "#B80000", "#DB3E00", "#FCCB00", "#008B02", "#006B76", "#1273DE", "#004DCF", "#5300EB",
+  "#EB9694", "#FAD0C3", "#FEF3BD", "#C1E1C5", "#BEDADC", "#C4DEF6", "#BED3F3", "#D4C4FB",
   "transparent",
 ];
 
 function downloadURI(uri: string, name: string) {
   const link = document.createElement("a");
-
   link.download = name;
   link.href = uri;
   document.body.appendChild(link);
@@ -63,39 +48,57 @@ function downloadURI(uri: string, name: string) {
 }
 
 export const DownloadModal = ({ opened, onClose }: ModalProps) => {
-  const [extension, setExtension] = React.useState(Extensions.PNG);
+  const [extension, setExtension] = React.useState<Extensions>(Extensions.PNG);
   const [fileDetails, setFileDetails] = React.useState({
-    filename: "jsoncrack.com",
+    filename: "jsoncrack",
     backgroundColor: "#FFFFFF",
     quality: 1,
   });
+
+  const updateDetails = (key: keyof typeof fileDetails, value: string | number) =>
+    setFileDetails(prev => ({ ...prev, [key]: value }));
+
+  // Opciones comunes para html-to-image
+  const opts = React.useMemo(
+    () => ({
+      quality: fileDetails.quality,
+      backgroundColor: fileDetails.backgroundColor,
+      cacheBust: true,
+      pixelRatio: 2, // más nítido
+    }),
+    [fileDetails.quality, fileDetails.backgroundColor]
+  );
+
+  const getTargetElement = (): HTMLElement | null => {
+    // ¡Capturamos el CONTENEDOR HTML del canvas!
+    return document.querySelector(".jsoncrack-canvas") as HTMLElement | null;
+  };
 
   const clipboardImage = async () => {
     try {
       toast.loading("Copying to clipboard...", { id: "toastClipboard" });
 
-      const imageElement = document.querySelector("svg[id*='ref']") as HTMLElement;
+      const imageElement = getTargetElement();
+      if (!imageElement) {
+        toast.error("Canvas not found");
+        return;
+      }
 
-      const blob = await toBlob(imageElement, {
-        quality: fileDetails.quality,
-        backgroundColor: fileDetails.backgroundColor,
-      });
-
-      if (!blob) return;
+      const blob = await toBlob(imageElement, opts);
+      if (!blob) {
+        toast.error("Failed to render image");
+        return;
+      }
 
       await navigator.clipboard?.write([
-        new ClipboardItem({
-          [blob.type]: blob,
-        }),
+        new ClipboardItem({ [blob.type]: blob }),
       ]);
 
       toast.success("Copied to clipboard");
       gaEvent("clipboard_img");
     } catch (error) {
       if (error instanceof Error && error.name === "NotAllowedError") {
-        toast.error(
-          "Clipboard write permission denied. Please allow clipboard access in your browser settings."
-        );
+        toast.error("Clipboard permission denied by the browser.");
       } else {
         toast.error("Failed to copy to clipboard");
       }
@@ -109,16 +112,17 @@ export const DownloadModal = ({ opened, onClose }: ModalProps) => {
     try {
       toast.loading("Downloading...", { id: "toastDownload" });
 
-      const imageElement = document.querySelector("svg[id*='ref']") as HTMLElement;
+      const imageElement = getTargetElement();
+      if (!imageElement) {
+        toast.error("Canvas not found");
+        return;
+      }
 
-      const dataURI = await getDownloadFormat(extension)(imageElement, {
-        quality: fileDetails.quality,
-        backgroundColor: fileDetails.backgroundColor,
-      });
+      const dataURI = await getDownloadFormat(extension)(imageElement, opts);
 
       downloadURI(dataURI, `${fileDetails.filename}.${extension}`);
       gaEvent("download_img", { label: extension });
-    } catch (error) {
+    } catch {
       toast.error("Failed to download image!");
     } finally {
       toast.dismiss("toastDownload");
@@ -126,20 +130,18 @@ export const DownloadModal = ({ opened, onClose }: ModalProps) => {
     }
   };
 
-  const updateDetails = (key: keyof typeof fileDetails, value: string | number) =>
-    setFileDetails({ ...fileDetails, [key]: value });
-
   return (
     <Modal opened={opened} onClose={onClose} title="Download Image" centered>
       <TextInput
         label="File Name"
         value={fileDetails.filename}
-        onChange={e => updateDetails("filename", e.target.value)}
+        onChange={(e) => updateDetails("filename", e.target.value)}
         mb="lg"
       />
+
       <SegmentedControl
         value={extension}
-        onChange={e => setExtension(e as Extensions)}
+        onChange={(e) => setExtension(e as Extensions)}
         fullWidth
         data={[
           { label: "PNG", value: Extensions.PNG },
@@ -148,21 +150,23 @@ export const DownloadModal = ({ opened, onClose }: ModalProps) => {
         ]}
         mb="lg"
       />
+
       <ColorInput
         label="Background Color"
         value={fileDetails.backgroundColor}
-        onChange={color => updateDetails("backgroundColor", color)}
+        onChange={(color) => updateDetails("backgroundColor", color)}
         withEyeDropper={false}
         mb="lg"
       />
       <ColorPicker
         format="rgba"
         value={fileDetails.backgroundColor}
-        onChange={color => updateDetails("backgroundColor", color)}
+        onChange={(color) => updateDetails("backgroundColor", color)}
         swatches={swatches}
         withPicker={false}
         fullWidth
       />
+
       <Divider my="xs" />
       <Group justify="right">
         <Button leftSection={<FiCopy />} onClick={clipboardImage}>

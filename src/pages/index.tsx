@@ -19,7 +19,7 @@ export const HomePage = (props: InferGetStaticPropsType<typeof getStaticProps>) 
       <HeroPreview />
       <Section1 />
       <Section2 />
-      <Section3 />
+      {/* <Section3 /> */}
       <Features />
       <FAQ />
     </Layout>

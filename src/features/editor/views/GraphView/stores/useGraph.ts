@@ -5,6 +5,7 @@ import { SUPPORTED_LIMIT } from "../../../../../constants/graph";
 import useJson from "../../../../../store/useJson";
 import type { EdgeData, NodeData } from "../../../../../types/graph";
 import { parser } from "../lib/jsonParser";
+import { bowtieParser, isBowtieStructure } from "../lib/bowtieParser";
 
 export interface Graph {
   viewPort: ViewPort | null;
@@ -50,7 +51,12 @@ const useGraph = create<Graph & GraphActions>((set, get) => ({
   clearGraph: () => set({ nodes: [], edges: [], loading: false }),
   setSelectedNode: nodeData => set({ selectedNode: nodeData }),
   setGraph: (data, options) => {
-    const { nodes, edges } = parser(data ?? useJson.getState().json);
+    const jsonData = data ?? useJson.getState().json;
+
+    // Determinar qué parser usar basado en la estructura
+    const { nodes, edges } = isBowtieStructure(jsonData)
+      ? bowtieParser(jsonData)
+      : parser(jsonData);
 
     if (nodes.length > SUPPORTED_LIMIT) {
       return set({

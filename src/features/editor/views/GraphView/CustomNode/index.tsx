@@ -5,6 +5,9 @@ import { Node } from "reaflow";
 import { useModal } from "../../../../../store/useModal";
 import type { NodeData } from "../../../../../types/graph";
 import useGraph from "../stores/useGraph";
+import useJson from "../../../../../store/useJson";
+import { isBowtieStructure } from "../lib/bowtieParser";
+import { BowtieNode } from "./BowtieNode";
 import { ObjectNode } from "./ObjectNode";
 import { TextNode } from "./TextNode";
 
@@ -19,6 +22,10 @@ const CustomNodeWrapper = (nodeProps: NodeProps<NodeData>) => {
   const setSelectedNode = useGraph(state => state.setSelectedNode);
   const setVisible = useModal(state => state.setVisible);
   const colorScheme = useComputedColorScheme();
+  const json = useJson(state => state.json);
+
+  // Detectar si es estructura Bowtie
+  const isBowtie = isBowtieStructure(json);
 
   const handleNodeClick = React.useCallback(
     (_: React.MouseEvent<SVGGElement, MouseEvent>, data: NodeData) => {
@@ -41,12 +48,18 @@ const CustomNodeWrapper = (nodeProps: NodeProps<NodeData>) => {
         ev.currentTarget.style.stroke = colorScheme === "dark" ? "#424242" : "#BCBEC0";
       }}
       style={{
-        fill: colorScheme === "dark" ? "#292929" : "#ffffff",
-        stroke: colorScheme === "dark" ? "#424242" : "#BCBEC0",
+        fill: "transparent",
+        stroke: "transparent",
         strokeWidth: 1,
       }}
     >
       {({ node, x, y }) => {
+        // Si es estructura Bowtie, usar BowtieNode
+        if (isBowtie) {
+          return <BowtieNode node={nodeProps.properties as NodeData} x={x} y={y} />;
+        }
+
+        // Lógica original para estructuras normales
         const hasKey = nodeProps.properties.text[0].key;
         if (!hasKey) return <TextNode node={nodeProps.properties as NodeData} x={x} y={y} />;
 
